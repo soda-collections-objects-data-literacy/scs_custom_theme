@@ -6068,6 +6068,85 @@ body.menu-open {
   margin-top: 0;
 }
 
+.application__details-list {
+  margin: 21px 0 0;
+}
+
+.application__details-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.35em;
+}
+.application__details-row dt {
+  font-weight: 700;
+}
+.application__details-row dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.application__details-card--endpoint-access .form-item,
+.application__details-card--database-access .form-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 0.35em;
+  margin: 0.35em 0;
+}
+.application__details-card--endpoint-access .form-item > label,
+.application__details-card--database-access .form-item > label {
+  font-weight: 700;
+}
+.application__details-card--endpoint-access .form-item > :not(label),
+.application__details-card--database-access .form-item > :not(label) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.application__details-card--endpoint-access .form-item > .description,
+.application__details-card--database-access .form-item > .description {
+  flex-basis: 100%;
+}
+.application__details-card--endpoint-access .form-item:not(:has(.scs-manager--triplestore--public-read)) > label::after,
+.application__details-card--database-access .form-item:not(:has(.scs-manager--triplestore--public-read)) > label::after {
+  content: ":";
+}
+.application__details-card--endpoint-access .soda-scs-manager--service-password,
+.application__details-card--database-access .soda-scs-manager--service-password {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.application__details-card--endpoint-access .scs-manager--credential-value,
+.application__details-card--database-access .scs-manager--credential-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.application__details-card--endpoint-access .scs-manager--credential-status,
+.application__details-card--database-access .scs-manager--credential-status {
+  flex-basis: 100%;
+}
+.application__details-card--endpoint-access .scs-manager--credential-status:empty,
+.application__details-card--database-access .scs-manager--credential-status:empty {
+  display: none;
+}
+.application__details-card--endpoint-access .form-item:has(.scs-manager--triplestore--public-read),
+.application__details-card--database-access .form-item:has(.scs-manager--triplestore--public-read) {
+  align-items: center;
+}
+.application__details-card--endpoint-access .form-item:has(.scs-manager--triplestore--public-read) > input,
+.application__details-card--database-access .form-item:has(.scs-manager--triplestore--public-read) > input {
+  order: -1;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  accent-color: #17212B;
+}
+
 .application__details-delete-confirmation__error {
   color: #A80000;
 }

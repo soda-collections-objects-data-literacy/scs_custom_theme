@@ -350,6 +350,90 @@ $application-card-meta-height: max($application-card-meta-control-size,
     margin-top: 0;
 }
 
+.application__details-list {
+    margin: $spacing-s 0 0;
+}
+
+.application__details-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.35em;
+
+    dt {
+        font-weight: 700;
+    }
+
+    dd {
+        min-width: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+.application__details-card--endpoint-access,
+.application__details-card--database-access {
+    .form-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.2em 0.35em;
+        margin: 0.35em 0;
+
+        > label {
+            font-weight: 700;
+        }
+
+        > :not(label) {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        > .description {
+            flex-basis: 100%;
+        }
+    }
+
+    .form-item:not(:has(.scs-manager--triplestore--public-read)) > label::after {
+        content: ':';
+    }
+
+    .soda-scs-manager--service-password {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $spacing-xs;
+        min-width: 0;
+    }
+
+    .scs-manager--credential-value {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .scs-manager--credential-status {
+        flex-basis: 100%;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .form-item:has(.scs-manager--triplestore--public-read) {
+        align-items: center;
+
+        > input {
+            order: -1;
+            width: 2rem;
+            height: 2rem;
+            margin: 0;
+            padding: 0;
+            accent-color: $color-slate-900;
+        }
+
+    }
+}
+
 .application__details-delete-confirmation__error {
     color: $color-red;
 }
