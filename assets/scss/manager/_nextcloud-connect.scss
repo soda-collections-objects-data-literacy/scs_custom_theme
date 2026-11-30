@@ -30,3 +30,15 @@
         border-top: 1px solid $scs-stone-300;
     }
 }
+
+// "Log in again" link after the status when the SSO login has expired.
+// Rendered in: the project Files section and the start page (nextcloudConnect.js).
+@layer components {
+    .scs-manager--nextcloud-connect-login {
+        display: inline-block;
+        margin-top: 0.25rem;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+}

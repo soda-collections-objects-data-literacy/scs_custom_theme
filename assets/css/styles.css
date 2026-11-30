@@ -2469,6 +2469,15 @@
     border-top: 1px solid oklch(86.9% 0.005 56.366deg);
   }
 }
+@layer components {
+  .scs-manager--nextcloud-connect-login {
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
 .wisski-ready-notification {
   position: fixed;
   top: 50%;
