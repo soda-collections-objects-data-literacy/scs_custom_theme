@@ -6106,7 +6106,11 @@ body.menu-open {
 }
 .application__details-card--endpoint-access .form-item > .description,
 .application__details-card--database-access .form-item > .description {
+  font-size: 2rem;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
   flex-basis: 100%;
+  margin-bottom: 21px;
 }
 .application__details-card--endpoint-access .form-item:not(:has(.scs-manager--triplestore--public-read)) > label::after,
 .application__details-card--database-access .form-item:not(:has(.scs-manager--triplestore--public-read)) > label::after {

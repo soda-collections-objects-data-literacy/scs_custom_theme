@@ -390,7 +390,9 @@ $application-card-meta-height: max($application-card-meta-control-size,
         }
 
         > .description {
+            @include text-meta;
             flex-basis: 100%;
+            margin-bottom: $spacing-s;
         }
     }
 
