@@ -2,7 +2,11 @@
 <div class="dashboard-layout">
 	<aside class="dashboard-sidebar" role="complementary">
 		<div class="dashboard-sidebar__logo">
-			{{ page.sidebar_logo }}
+			{% if page.sidebar_logo %}
+				{{ page.sidebar_logo }}
+			{% elseif dashboard_logo_url %}
+				<a href="{{ path('soda_scs_manager.dashboard') }}" rel="home"><img src="{{ dashboard_logo_url }}" alt="{{ dashboard_site_name }}"></a>
+			{% endif %}
 		</div>
 		<div class="dashboard-sidebar__dark">
 			<div class="dashboard-sidebar__projects">
@@ -34,7 +38,11 @@
 			</div>
 			<nav class="dashboard-sidebar__secondary-nav" aria-label="{{ 'Secondary navigation'|t }}">
 				<a class="dashboard-sidebar__all-projects-icon" href="{{ path('soda_scs_manager.dashboard') }}"><span class="menu-item__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="sr-only">{{ 'All projects'|t }}</span></a>
-				{{ page.sidebar_secondary_nav }}
+				{% if page.sidebar_secondary_nav %}
+					{{ page.sidebar_secondary_nav }}
+				{% else %}
+					{{ dashboard_main_menu }}
+				{% endif %}
 			</nav>
 		</div>
 		<div class="dashboard-sidebar__account-menu">
@@ -104,6 +112,9 @@
 
 	<main id="main-content" class="dashboard-main" tabindex="-1">
 		{% include '@soda_scs_manager/cards/soda-scs-manager--create-project-wizard.html.twig' %}
+		<div class="dashboard-messages">
+			{{ dashboard_messages }}
+		</div>
 		<div class="dashboard-breadcrumb-and-title">
 			{{ page.breadcrumb_and_title }}
 		</div>
