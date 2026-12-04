@@ -32,9 +32,9 @@ The `soda_scs_manager` module ships no CSS: it only sets semantic classes
 ## Home page and legal pages
 
 The public start page, its blocks, and the legal pages are shipped as
-configuration in `config/install` and as Single Content Sync YAML in
-`content/sync`. `content/manifest.yml` lists which nodes and menus the export
-writes into that directory.
+configuration in `config/install` and `config/optional`, and as Single
+Content Sync YAML in `content/sync`. `content/manifest.yml` lists which
+nodes and menus the export writes into that directory.
 
 On a development site, after editing those pages:
 

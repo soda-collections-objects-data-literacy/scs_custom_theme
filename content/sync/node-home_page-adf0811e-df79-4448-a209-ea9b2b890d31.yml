@@ -11,7 +11,7 @@ base_fields:
   revision_log_message: null
   revision_uid: '23'
   changed: '1794841371'
-  url: null
+  url: /home
 custom_fields:
   field_aspect_preview:
     -

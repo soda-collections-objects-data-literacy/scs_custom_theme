@@ -127,12 +127,10 @@ function scs_custom_theme_preprocess_page(array &$variables): void {
 /**
  * Content the dashboard template shows when its regions hold no blocks.
  *
- * The theme ships no block placements. On a fresh site core moves the copied
- * blocks into the first region (header_logo), which page--dashboard does not
- * print: no status messages, no logo, no main menu (Messages, Documentation).
- * Sites with blocks in the sidebar regions keep them; the template uses these
- * fallbacks only for empty regions. Status messages are always rendered here,
- * since Drupal prints each message once, whichever element comes first.
+ * Shipped blocks fill the regions. A region that is still empty keeps the
+ * fallback below it: the logo, and the main menu in the sidebar. Status
+ * messages are always rendered here, since Drupal prints each message once,
+ * whichever element comes first.
  */
 function scs_custom_theme_add_dashboard_fallbacks(array &$variables): void {
   $variables['dashboard_messages'] = ['#type' => 'status_messages'];

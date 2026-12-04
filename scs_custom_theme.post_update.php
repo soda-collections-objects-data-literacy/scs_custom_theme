@@ -308,3 +308,50 @@ function scs_custom_theme_post_update_remove_legacy_logo_fields(): void {
 
   \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
 }
+
+/**
+ * Places the shipped blocks on sites that had the theme before they existed.
+ *
+ * Core moved blocks whose region was removed into the first region,
+ * header_logo. Missing shipped blocks are created, shipped blocks stranded in
+ * header_logo move to their region, and other blocks left there are disabled,
+ * not deleted. Blocks placed in a real region by hand stay as they are.
+ */
+function scs_custom_theme_post_update_place_shipped_blocks(): string {
+  $fallback_region = 'header_logo';
+  $source = new \Drupal\Core\Config\FileStorage(__DIR__ . '/config/optional');
+  $storage = \Drupal::entityTypeManager()->getStorage('block');
+  $shipped = [];
+  $created = $moved = $disabled = [];
+
+  foreach ($source->listAll('block.block.') as $config_name) {
+    $data = $source->read($config_name);
+    $shipped[$data['id']] = TRUE;
+    $block = $storage->load($data['id']);
+    if (!$block) {
+      $storage->create($data)->save();
+      $created[] = $data['id'];
+    }
+    elseif ($block->getRegion() === $fallback_region && $data['region'] !== $fallback_region) {
+      $block->setRegion($data['region']);
+      $block->setWeight($data['weight']);
+      $block->save();
+      $moved[] = $data['id'];
+    }
+  }
+
+  $stranded = $storage->loadByProperties(['theme' => 'scs_custom_theme', 'region' => $fallback_region]);
+  foreach ($stranded as $id => $block) {
+    if (!isset($shipped[$id]) && $block->status()) {
+      $block->disable()->save();
+      $disabled[] = $id;
+    }
+  }
+
+  return sprintf(
+    'Blocks created: %s. Moved: %s. Disabled: %s.',
+    implode(', ', $created) ?: 'none',
+    implode(', ', $moved) ?: 'none',
+    implode(', ', $disabled) ?: 'none',
+  );
+}
